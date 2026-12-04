@@ -4,3 +4,7 @@
 
 # This archive also contains the private Markdown planning files.
 /Parking_Occupancy_Project_Pack.zip
+
+# Local PKLot inputs and derived dataset artifacts.
+/data/
+/outputs/

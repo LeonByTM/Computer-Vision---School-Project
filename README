@@ -8,14 +8,12 @@ The project aims to classify ten predefined parking spaces as free or occupied f
 
 ## Current status
 
-This project is in setup. The repository currently contains a starter notebook with runtime diagnostics and a kernel smoke test. Dataset parsing, model training, evaluation, and demonstration outputs have not yet been implemented. No experimental results or performance claims are reported.
+The notebook includes runtime diagnostics, a kernel smoke test, and the UFPR04 data inventory, annotation overlay, and validated frame/space manifest. The local run found 3,791 usable frames across 30 dates and 105,845 valid space labels. It explicitly excluded 303 space annotations with missing occupancy labels. The fixed-alignment subset has 2,266 eligible frames on 19 dates, frozen as 11 training, four validation, and four test dates. Sampling retains 570 frames and 5,683 labelled examples across ten fixed spaces. The majority and Canny baselines are implemented and locally validated. Their validation macro F1 scores were 0.3335 and 0.8779 respectively. The selected HOG + linear SVM reached 0.9975 on the same 1,197 labelled validation crops. The test partition remains reserved for final evaluation.
 
 ## Planned approach
 
-- Use the PKLot dataset, initially investigating the UFPR04 camera view.
-- Inspect real images and XML annotations and verify the source label mapping before building the data pipeline.
-- Select ten fixed spaces and audit examples, annotations, and duplicate frames.
-- Keep all examples from a calendar date together in an approximately 60/20/20 train/validation/test split.
+- Use the PKLot UFPR04 camera view and the verified XML occupancy encoding.
+- Use the ten saved spaces and the whole-date split for the reference camera alignment.
 - Compare a majority-class reference, a Canny edge-density baseline, and HOG features with a linear SVM.
 - Select model settings on validation data and reserve test data for the final frozen evaluation.
 - Report classification metrics, free-space-count error, runtime, and limitations using measured results only.
@@ -26,7 +24,53 @@ These are planned methods, subject to the applicable course requirements.
 
 The dataset is not included in this repository. Obtain PKLot from the [official dataset page](https://web.inf.ufpr.br/vri/databases/parking-lot-database/), review its usage terms and documentation, and configure the dataset path in the notebook's runtime. Preserve the original data and do not assume that connecting to Colab automatically uploads local files.
 
-## Run the starter notebook
+### Acquire the UFPR04 full frames
+
+Check available disk space and existing files before downloading. The official archive was 4,898,276,304 bytes when checked. Allow space for the archive, the UFPR04 extraction, and outputs. Run the following from the project directory. On Colab, use equivalent runtime paths in a terminal or a temporary `%%bash` cell. Colab can also reuse the locally verified archive or extracted tree through mounted Drive.
+
+```sh
+mkdir -p data
+df -h data
+ls -lh data
+```
+
+If the archive is missing, run the download from the [publisher's archive URL](https://www.inf.ufpr.br/vri/databases/PKLot.tar.gz). A partial download can resume on retry.
+
+```sh
+curl --fail --location --retry 2 --continue-at - \
+  --output data/PKLot.tar.gz.part https://www.inf.ufpr.br/vri/databases/PKLot.tar.gz &&
+gzip -t data/PKLot.tar.gz.part &&
+mv data/PKLot.tar.gz.part data/PKLot.tar.gz
+```
+
+Record the source URL, acquisition date, archive byte count and local SHA-256. Keep this record with the archive. The computed hash identifies the exact file used.
+
+```sh
+{
+  printf 'Source: https://www.inf.ufpr.br/vri/databases/PKLot.tar.gz\n'
+  date -u '+Acquired (UTC): %Y-%m-%dT%H:%M:%SZ'
+  printf 'Archive bytes: %s\n' "$(wc -c < data/PKLot.tar.gz | tr -d '[:space:]')"
+  if command -v sha256sum >/dev/null; then
+    sha256sum data/PKLot.tar.gz
+  else
+    shasum -a 256 data/PKLot.tar.gz
+  fi
+} > data/PKLot.provenance.txt
+```
+
+If the UFPR04 tree is absent, extract the full-frame subtree into a fresh staging directory under `data`. The similarly named segmented tree contains pre-extracted crops. Move the staged tree into place only after successful extraction.
+
+```sh
+test ! -e data/PKLot/PKLot/UFPR04 &&
+pklot_stage=$(mktemp -d data/pklot-stage.XXXXXX) &&
+tar -xzf data/PKLot.tar.gz -C "$pklot_stage" PKLot/PKLot/UFPR04 &&
+mkdir -p data/PKLot/PKLot &&
+mv "$pklot_stage/PKLot/PKLot/UFPR04" data/PKLot/PKLot/UFPR04
+```
+
+The publisher licenses PKLot under CC BY 4.0 and asks users to cite Almeida et al., *PKLot – A robust dataset for parking lot classification*, Expert Systems with Applications 42(11), 4937–4949 (2015). [Publisher page](https://web.inf.ufpr.br/vri/databases/parking-lot-database/) · [Publisher README](https://www.inf.ufpr.br/lesoliveira/download/pklot-readme.pdf)
+
+## Run the notebook
 
 The intended workflow is VS Code with Google's official Colab extension and a remote Colab kernel:
 
@@ -35,8 +79,8 @@ The intended workflow is VS Code with Google's official Colab extension and a re
 3. Open `parking_occupancy.ipynb` and select **Select Kernel → Colab → Auto Connect**.
 4. Complete Google sign-in in the browser, return to VS Code, and run the notebook cells.
 
-The current notebook only checks the runtime environment and confirms that a cell can execute. A successful smoke test is not a model result. Dataset transfer, persistent storage, and model execution remain future setup and implementation work.
+After connecting, set `DATA_ROOT` to the actual runtime directory containing the archive or extracted data and `OUTPUT_ROOT` to an output directory you can retain. Run the notebook top to bottom after preparing the data. The dataset inventory writes `manifest.csv`, `exclusions.csv`, and `ufpr04_annotation_overlay.png` under `OUTPUT_ROOT`. If those CSVs already exist, run **Runtime diagnostics** and then start at **Fixed date split and duplicate audit**. That stage saves the frozen `date_split.csv`, `sampled_frames.csv`, `split_manifest.csv`, and `spaces.json`, alongside the audit CSVs and training previews. Retain those files together for later stages. With those frozen files present, run **Runtime diagnostics** and **Shared data and crop helpers**, then start at **Majority and Canny baselines**. The baseline section requires NumPy, OpenCV, Pillow, and Matplotlib. It saves rules, candidate scores, metrics, per-crop validation predictions, and two edge-density figures under `OUTPUT_ROOT`. To reproduce HOG using those artifacts, run **Runtime diagnostics**, **Shared data and crop helpers**, and **Shared binary evaluator**, then start at **HOG and linear SVM**. The HOG section checks the frozen input hashes against `baseline_config.json` and uses `baseline_validation_predictions.csv` to verify that the validation examples agree. If needed, install the documented HOG packages with `%pip` in the active kernel. The saved model records the tested package versions. Refit the pipeline in the target runtime if scikit-learn versions differ.
 
 ## Scope and limitations
 
-The planned study concerns ten known regions in one camera view and new dates from that view. PKLot contains time-lapse imagery; this project will not claim continuous-video, night-time, real-time deployment, or performance on other cameras without separate evidence.
+The study concerns ten known regions under one UFPR04 camera alignment and new dates under that alignment. The alignment screen excluded 1,525 frames. The sampled test subset contains four rainy frames, which limits weather-specific conclusions. PKLot contains time-lapse imagery; this project will not claim continuous-video, night-time, real-time deployment, or performance on other cameras without separate evidence.
