@@ -12,13 +12,17 @@ The notebook includes runtime diagnostics, a kernel smoke test, and the UFPR04 d
 
 ## Planned approach
 
-- Use the PKLot UFPR04 camera view and the verified XML occupancy encoding.
-- Use the ten saved spaces and the whole-date split for the reference camera alignment.
-- Compare a majority-class reference, a Canny edge-density baseline, and HOG features with a linear SVM.
-- Select model settings on validation data and reserve test data for the final frozen evaluation.
-- Report classification metrics, free-space-count error, runtime, and limitations using measured results only.
+The plan was revised and approved by the lecturer. The main study is now a from-scratch PyTorch CNN comparison on 64 × 64 RGB crops of ten fixed UFPR04 spaces:
 
-These are planned methods, subject to the applicable course requirements.
+- V1: two convolution blocks (32 and 64 channels), global average pooling, linear classifier (19,522 parameters by design calculation).
+- V2 adds depth, V3 width, V4 batch normalization and V5 dropout. Each is a single change to V1, compared at matched seeds with a prediction written before the run. V6 combines changes only if at least two beat V1 on mean validation macro F1.
+- The model is selected on validation macro F1 within 0.01 of the best, choosing the fastest for ten spaces, and frozen before test evaluation.
+- Dates are kept whole within the train, validation and test partitions (approximately 60/20/20). Weather coverage is checked before training.
+- Evaluation reports macro F1, accuracy, occupied recall, free precision, confusion counts, free-space-count error, weather and per-space breakdowns, seed variation, size and timing, using measured results only.
+
+The majority-class, Canny edge-density and HOG + linear SVM baselines described below were built under the first plan. They are earlier reference work and are not part of the approved V1–V6 comparison.
+
+The CNN stages are planned and not yet implemented. No CNN results exist.
 
 ## Dataset
 
