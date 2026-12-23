@@ -8,3 +8,6 @@
 # Local PKLot inputs and derived dataset artifacts.
 /data/
 /outputs/
+
+# Private report draft (text, figures, build scripts); share files directly, publish only when ready.
+/report/
