@@ -1,90 +1,56 @@
-# Parking Space Occupancy Detection
+# Parking Space Occupancy Detection with a Small CNN
 
-Computer Vision coursework project by Leon Bytyqi and Noah Krapl.
+Computer Vision coursework, HSLU · Leon Bytyqi and Noah Krapl · January 2027
 
-## Project overview
+**Question.** How do changes to the depth, width, normalization and regularization of a lightweight CNN affect parking-space occupancy classification, runtime and robustness across weather conditions on unseen days?
 
-The project aims to classify ten predefined parking spaces as free or occupied from images captured by one fixed parking-lot camera. It will investigate performance on dates not used during training and examine differences across available weather categories.
+Ten fixed spaces of one PKLot camera (UFPR04) are classified as free (0) or occupied (1). Six small PyTorch networks are trained from scratch with three seeds each and compared on dates that were not used for training.
 
-## Current status
+## Results in short
 
-The notebook includes runtime diagnostics, a kernel smoke test, and the UFPR04 data inventory, annotation overlay, and validated frame/space manifest. The local run found 3,791 usable frames across 30 dates and 105,845 valid space labels. It explicitly excluded 303 space annotations with missing occupancy labels. The fixed-alignment subset has 2,266 eligible frames on 19 dates, frozen as 11 training, four validation, and four test dates. The validation and test dates were reassigned for weather coverage (decision D019): a coverage audit showed one rainy test date, so whole dates were moved using per-date crop counts only, with no model score. Every validation and test weather condition now has at least two dates. Sampling retains 570 frames and 5,683 labelled examples (3,285 training, 1,200 validation, 1,198 test crops) across ten fixed spaces. The majority, Canny and HOG + linear SVM baselines are earlier reference work. Rerun on the current split on Colab, their validation macro F1 was 0.3355 (majority, predicts occupied), 0.8958 (Canny) and 0.9975 (HOG + SVM, 1,200 validation crops). They are not part of the approved V1 to V6 comparison. The CNN study has been run on a Colab CPU runtime (V1 to V6, seeds 42, 43 and 44; validation only). Every variant ends near the ceiling (mean best validation macro F1 0.9967 for V1, 0.9978 to 0.9992 for the others); all differences to V1 are inside the V1 seed spread (SD 0.0022), so no variant is shown to be better. V4 and V6 reach a validation macro F1 of 0.98 in fewer epochs. The selection rule (within 0.01 of the best mean, then lowest median time for ten spaces) picked V5, seed 43, by a 0.3 ms margin over V1 that is measurement noise. That choice was frozen before the test partition was loaded. The single test evaluation gave macro F1 0.9822 on 1,198 crops, with 21 errors, all free spaces predicted occupied; 20 of them are on one date (2012-12-26, 09:00 to 11:20, sunny). The cause has not been tested.
+| Model | Parameters | Validation macro F1 | Test macro F1 (exploratory, mean ± SD of 3 seeds) | Time for ten spaces, archived run |
+|---|---:|---:|---:|---:|
+| V1 baseline | 19,522 | 0.9967 | 0.9775 ± 0.0034 | 29.9 ms |
+| V2 depth | 93,506 | 0.9992 | 0.9913 ± 0.0063 | 38.7 ms |
+| V3 width | 75,906 | 0.9978 | 0.9808 ± 0.0010 | 64.5 ms |
+| V4 batch normalization | 19,714 | 0.9992 | 0.9926 ± 0.0038 | 31.1 ms |
+| V5 dropout | 19,522 | 0.9981 | 0.9800 ± 0.0039 | 29.8 ms |
+| V6 combined | 224,130 | 0.9992 | 0.9980 ± 0.0013 | 81.8 ms |
 
-## Planned approach
+- **Official test result:** the model frozen on validation data (V5, seed 43) reached macro F1 **0.9822** on the four test dates.
+- The test comparison of all models was added after that result was known. It is descriptive and did not change the selection. Most of the difference between the models comes from one date, 26 December 2012.
+- Results hold for one camera, ten spaces and time-lapse images. Nothing is claimed about other cameras, night or video.
 
-The plan was revised and approved by the lecturer. The main study is now a from-scratch PyTorch CNN comparison on 64 × 64 RGB crops of ten fixed UFPR04 spaces:
-
-- V1: two convolution blocks (32 and 64 channels), global average pooling, linear classifier (19,522 parameters by design calculation).
-- V2 adds depth, V3 width, V4 batch normalization and V5 dropout. Each is a single change to V1, compared at matched seeds with a prediction written before the run. V6 combines changes only if at least two beat V1 on mean validation macro F1.
-- The model is selected on validation macro F1 within 0.01 of the best, choosing the fastest for ten spaces, and frozen before test evaluation.
-- Dates are kept whole within the train, validation and test partitions (approximately 60/20/20). Weather coverage is checked before training.
-- Evaluation reports macro F1, accuracy, occupied recall, free precision, confusion counts, free-space-count error, weather and per-space breakdowns, seed variation, size and timing, using measured results only.
-
-The majority-class, Canny edge-density and HOG + linear SVM baselines described below were built under the first plan. They are earlier reference work and are not part of the approved V1–V6 comparison.
-
-The CNN stages above are implemented in the notebook; the stored outputs come from one Colab CPU run. Results are for one camera view, ten fixed spaces and a time-lapse image sequence; nothing is claimed about night-time, continuous video or other lots.
-
-## Dataset
-
-The dataset is not included in this repository. Obtain PKLot from the [official dataset page](https://web.inf.ufpr.br/vri/databases/parking-lot-database/), review its usage terms and documentation, and configure the dataset path in the notebook's runtime. Preserve the original data and do not assume that connecting to Colab automatically uploads local files.
-
-### Acquire the UFPR04 full frames
-
-Check available disk space and existing files before downloading. The official archive was 4,898,276,304 bytes when checked. Allow space for the archive, the UFPR04 extraction, and outputs. Run the following from the project directory. On Colab, use equivalent runtime paths in a terminal or a temporary `%%bash` cell. Colab can also reuse the locally verified archive or extracted tree through mounted Drive.
+## Check it in two minutes, without the dataset
 
 ```sh
-mkdir -p data
-df -h data
-ls -lh data
+python -m pip install -r requirements.txt
+python scripts/quick_check.py
 ```
 
-If the archive is missing, run the download from the [publisher's archive URL](https://www.inf.ufpr.br/vri/databases/PKLot.tar.gz). A partial download can resume on retry.
-
-```sh
-curl --fail --location --retry 2 --continue-at - \
-  --output data/PKLot.tar.gz.part https://www.inf.ufpr.br/vri/databases/PKLot.tar.gz &&
-gzip -t data/PKLot.tar.gz.part &&
-mv data/PKLot.tar.gz.part data/PKLot.tar.gz
-```
-
-Record the source URL, acquisition date, archive byte count and local SHA-256. Keep this record with the archive. The computed hash identifies the exact file used.
-
-```sh
-{
-  printf 'Source: https://www.inf.ufpr.br/vri/databases/PKLot.tar.gz\n'
-  date -u '+Acquired (UTC): %Y-%m-%dT%H:%M:%SZ'
-  printf 'Archive bytes: %s\n' "$(wc -c < data/PKLot.tar.gz | tr -d '[:space:]')"
-  if command -v sha256sum >/dev/null; then
-    sha256sum data/PKLot.tar.gz
-  else
-    shasum -a 256 data/PKLot.tar.gz
-  fi
-} > data/PKLot.provenance.txt
-```
-
-If the UFPR04 tree is absent, extract the full-frame subtree into a fresh staging directory under `data`. The similarly named segmented tree contains pre-extracted crops. Move the staged tree into place only after successful extraction.
-
-```sh
-test ! -e data/PKLot/PKLot/UFPR04 &&
-pklot_stage=$(mktemp -d data/pklot-stage.XXXXXX) &&
-tar -xzf data/PKLot.tar.gz -C "$pklot_stage" PKLot/PKLot/UFPR04 &&
-mkdir -p data/PKLot/PKLot &&
-mv "$pklot_stage/PKLot/PKLot/UFPR04" data/PKLot/PKLot/UFPR04
-```
-
-The publisher licenses PKLot under CC BY 4.0 and asks users to cite Almeida et al., *PKLot – A robust dataset for parking lot classification*, Expert Systems with Applications 42(11), 4937–4949 (2015). [Publisher page](https://web.inf.ufpr.br/vri/databases/parking-lot-database/) · [Publisher README](https://www.inf.ufpr.br/lesoliveira/download/pklot-readme.pdf)
+This verifies the stored files, loads the official model, predicts three example images and compares all 30 predictions with the stored ones. The annotated pictures are written to `demo/output/`.
 
 ## Run the notebook
 
-The intended workflow is VS Code with Google's official Colab extension and a remote Colab kernel:
+1. **Dataset.** `parking_occupancy.ipynb` downloads PKLot (4.9 GB) from the [publisher](https://web.inf.ufpr.br/vri/databases/parking-lot-database/) into `data/` if it is missing, checks size and SHA-256, and unpacks only UFPR04. An existing copy is expected at `data/PKLot/PKLot/UFPR04/`. Allow about 10 GB of free space.
+2. **Kernel.** Any Python 3.12 or newer with `requirements.txt`, on CPU. In VS Code with a Colab kernel, open the notebook and choose *Select Kernel → Colab*; the stored models are then fetched from this repository.
+3. **Run all cells in order.** The default `RUN_MODE = "archived"` loads the 18 stored models and recomputes predictions, metrics, robustness tests and figures into `outputs/final/`. This takes about 50 minutes on a six-core desktop CPU, of which 40 minutes are the robustness tests.
+4. **Training.** `RUN_MODE = "retrain"` trains all 18 models again into a new folder under `outputs/`. It never overwrites stored results. Expect several hours on one CPU thread.
 
-1. Clone or download this repository and open its folder in VS Code.
-2. Install the Google Colab extension by Google; install Jupyter if VS Code prompts you.
-3. Open `parking_occupancy.ipynb` and select **Select Kernel → Colab → Auto Connect**.
-4. Complete Google sign-in in the browser, return to VS Code, and run the notebook cells.
+## Where things are
 
-After connecting, set `DATA_ROOT` to the actual runtime directory containing the archive or extracted data and `OUTPUT_ROOT` to an output directory you can retain. Run the notebook top to bottom after preparing the data. The dataset inventory writes `manifest.csv`, `exclusions.csv`, and `ufpr04_annotation_overlay.png` under `OUTPUT_ROOT`. If those CSVs already exist, run **Runtime diagnostics** and then start at **Fixed date split and duplicate audit**. That stage saves the frozen `date_split.csv`, `sampled_frames.csv`, `split_manifest.csv`, and `spaces.json`, alongside the audit CSVs and training previews. Retain those files together for later stages. With those frozen files present, run **Runtime diagnostics** and **Shared data and crop helpers**, then start at **Majority and Canny baselines**. The baseline section requires NumPy, OpenCV, Pillow, and Matplotlib. It saves rules, candidate scores, metrics, per-crop validation predictions, and two edge-density figures under `OUTPUT_ROOT`. To reproduce HOG using those artifacts, run **Runtime diagnostics**, **Shared data and crop helpers**, and **Shared binary evaluator**, then start at **HOG and linear SVM**. The HOG section checks the frozen input hashes against `baseline_config.json` and uses `baseline_validation_predictions.csv` to verify that the validation examples agree. If needed, install the documented HOG packages with `%pip` in the active kernel. The saved model records the tested package versions. Refit the pipeline in the target runtime if scikit-learn versions differ.
+| Path | Content |
+|---|---|
+| `parking_occupancy.ipynb` | Complete study with saved outputs |
+| `artifacts/data/` | Split manifest, fixed outlines (`spaces.json`), exclusions, weather coverage |
+| `artifacts/original_run/` | First run: results, configuration, frozen selection, official test predictions, **official demo checkpoint `checkpoints/V5_seed43.pt`** |
+| `artifacts/archived_run/` | Second complete training: 18 checkpoints, training histories, results |
+| `artifacts/SHA256SUMS.txt` | Fingerprints of all files above; the notebook refuses changed files |
+| `results/` | Tables, predictions and figures written by the final notebook run |
+| `demo/frames/` | Three test images for the quick check |
+| `scripts/` | Quick check, split search, builder of the submission ZIP |
+| `archive/` | Executed Colab notebook of the training runs, including the majority, Canny and HOG + SVM baselines of the first project plan. Historical, not part of the comparison |
 
-## Scope and limitations
+## Data and licence
 
-The study concerns ten known regions under one UFPR04 camera alignment and new dates under that alignment. The alignment screen excluded 1,525 frames. The sampled test subset contains four rainy frames, which limits weather-specific conclusions. PKLot contains time-lapse imagery; this project will not claim continuous-video, night-time, real-time deployment, or performance on other cameras without separate evidence.
+PKLot is published under CC BY 4.0: P. Almeida, L. S. Oliveira, E. Silva Jr, A. Britto Jr, A. Koerich, *PKLot – A robust dataset for parking lot classification*, Expert Systems with Applications 42(11), 4937–4949, 2015. The images in `demo/` and in the figures come from this dataset.

@@ -1,0 +1,6 @@
+# Python 3.12.4, versions of the runtime that executed the final notebook
+torch==2.2.2
+numpy==1.26.4
+Pillow==13.0.0
+pandas==3.0.6
+matplotlib==3.11.2
