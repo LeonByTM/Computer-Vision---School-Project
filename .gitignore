@@ -10,7 +10,8 @@
 /outputs/
 
 # Private report draft (text, figures, build scripts); share files directly, publish only when ready.
-/report/
+/report/*
+!/report/Project_Report.pdf
 
 # Pictures written by scripts/quick_check.py
 /demo/output/

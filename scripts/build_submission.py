@@ -22,14 +22,14 @@ COPIES = {"README": "README.md", "artifacts/original_run/config.json": "config.j
           "results/metrics_by_group.csv": "results.csv", "results/predictions.csv": "predictions.csv",
           "requirements.txt": "requirements.txt", "decision_log.txt": "decision_log.txt",
           "artifacts/original_run/frozen_selection.json": "frozen_selection.json",
-          "outputs/dashboard/Parking_Dashboard.html": "dashboard/Parking_Dashboard.html",
-          "report/Parking_Dashboard_Backup.pdf": "dashboard/Parking_Dashboard_Backup.pdf", "parking_occupancy.ipynb": "parking_occupancy.ipynb"}
+          "dashboard/Project_Dashboard.html": "dashboard/Project_Dashboard.html",
+          "dashboard/Project_Dashboard_Backup.pdf": "dashboard/Project_Dashboard_Backup.pdf", "parking_occupancy.ipynb": "parking_occupancy.ipynb"}
 FORBIDDEN = (b"@gmail", b"/Users/", b"ghp_", b"sk-ant", b"Bearer ")
 
 
 def main():
     files = {name: ROOT / source for source, name in COPIES.items()}
-    files["report.pdf"] = Path(sys.argv[1])
+    files["Project_Report.pdf"] = Path(sys.argv[1])
     for folder in FOLDERS:
         for path in sorted((ROOT / folder).rglob("*")):
             if path.is_file() and path.name != ".DS_Store" and "__pycache__" not in path.parts:
@@ -59,7 +59,7 @@ def main():
         with (root / "predictions.csv").open(encoding="utf-8", newline="") as stream:
             rows = sum(1 for _ in csv.reader(stream)) - 1
         assert rows == 18 * (1200 + 1198), rows
-        for name in ("decision_log.txt", "frozen_selection.json", "dashboard/Parking_Dashboard.html", "report.pdf"):
+        for name in ("decision_log.txt", "frozen_selection.json", "dashboard/Project_Dashboard.html", "Project_Report.pdf"):
             assert (root / name).stat().st_size > 500, name
         same = json.loads((root / "frozen_selection.json").read_text(encoding="utf-8"))
         assert (same["selected_variant"], same["seed"]) == ("V5", 43)

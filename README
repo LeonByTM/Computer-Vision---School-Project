@@ -46,15 +46,17 @@ This verifies the stored files, loads the official model, predicts three example
 
 In the notebook, `load_trained_model(path)` returns the model with its preprocessing, and `predict_parking(image, CNN_SPACES, loaded)` returns the annotated image, the ten predictions and the free count. `scripts/quick_check.py` shows the same outside the notebook. The stored predictions of all 18 models are in `results/predictions.csv`.
 
-## Open the dashboard (submission ZIP)
+## Open the dashboard
 
-Open `dashboard/Parking_Dashboard.html` in Chrome, Edge, Firefox or Safari. It needs no internet and no installation. Keys: ← → or 1 to 9 change the screen, Space plays the time-lapse, F is full screen. It replays stored predictions; no network runs in the page. `dashboard/Parking_Dashboard_Backup.pdf` is a static copy.
+GitHub does not display it, so download the file first. Open `dashboard/Project_Dashboard.html` in Chrome, Edge, Firefox or Safari. It needs no internet and no installation. Keys: ← → or 1 to 9 change the screen, Space plays the time-lapse, F is full screen. It replays stored predictions; no network runs in the page. `dashboard/Project_Dashboard_Backup.pdf` is a static copy.
 
 ## Where things are
 
 | Path | Content |
 |---|---|
 | `parking_occupancy.ipynb` | Complete study with saved outputs |
+| `Project_Report.pdf` | Project report (on GitHub: `report/Project_Report.pdf`) |
+| `dashboard/` | Interactive dashboard and its static PDF copy |
 | `artifacts/data/` | Split manifest, fixed outlines (`spaces.json`), exclusions, weather coverage |
 | `artifacts/original_run/` | First run: results, configuration, frozen selection, official test predictions, **official demo checkpoint `checkpoints/V5_seed43.pt`** |
 | `artifacts/archived_run/` | Second complete training: 18 checkpoints, training histories, results |
