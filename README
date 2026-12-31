@@ -1,6 +1,8 @@
 # Parking Space Occupancy Detection with a Small CNN
 
-Computer Vision coursework, HSLU · Leon Bytyqi and Noah Krapl · January 2027 · Professors: Aygul Zagidullina and Vagia Tsiminaki
+Computer Vision coursework, HSLU · Leon Bytyqi and Noah Krapl · January 2027 · Professors: Aygul Zagidullina, Vagia Tsiminaki and Dr. Dimitris Mousadakos
+
+Repository: https://github.com/LeonByTM/Computer-Vision---School-Project
 
 **Question.** How do changes to the depth, width, normalization and regularization of a lightweight CNN affect parking-space occupancy classification, runtime and robustness across weather conditions on unseen days?
 
