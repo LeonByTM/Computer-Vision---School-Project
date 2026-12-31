@@ -1,4 +1,4 @@
-"""Search used for decision D019 (run from the project root after the sampling stage of the notebook).
+"""Search used for decision D019 (run from the project root; reads the stored split manifest).
 Coverage-only search over whole-date assignments (11/4/4). No model scores are used.
 Objective (fixed before running): maximize, over the six validation+test weather cells,
 the smallest minority-class crop count, requiring >=2 dates in every such cell with data;
@@ -7,7 +7,7 @@ import csv, itertools, sys
 from collections import defaultdict
 W=("Sunny","Cloudy","Rainy")
 cnt=defaultdict(lambda:[0,0])
-for r in csv.DictReader(open("outputs/split_manifest.csv")):
+for r in csv.DictReader(open("artifacts/data/split_manifest.csv")):
     if r["label_valid"]=="True": cnt[(r["capture_date"],r["weather"])][int(r["label"])]+=1
 dates=sorted({d for d,_ in cnt}); assert len(dates)==19
 REF="2012-12-18"

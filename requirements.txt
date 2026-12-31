@@ -1,0 +1,12 @@
+# Python 3.12 or newer. CPU is enough.
+# Tested environments (exact versions):
+#   Colab, Linux, Python 3.13.18:  artifacts/original_run/requirements.txt (training and original test result)
+#   macOS Intel, Python 3.12.4:    results/requirements_executed.txt       (final notebook run)
+torch>=2.2
+numpy>=1.26
+Pillow>=10.1
+pandas>=2.0
+matplotlib>=3.8
+ipykernel
+nbclient
+nbformat
