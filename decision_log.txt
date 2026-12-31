@@ -1,0 +1,57 @@
+DECISION LOG
+Parking Space Occupancy Detection, Leon Bytyqi and Noah Krapl, Computer Vision, HSLU
+
+This is the working log of the project, shortened for the submission. IDs are unchanged.
+Commit IDs refer to the project repository. "Test known" says whether test performance was already visible.
+
+BEFORE THE MAIN STUDY (December 2026, test known: no)
+D001  One camera view and ten fixed spaces.
+D002  Dataset PKLot, camera UFPR04.
+D003  Train, validation and test are split by whole dates, to avoid near copies across partitions.
+D004  Edge baseline and HOG + linear SVM as main comparison. Superseded by D007.
+D005  HOG normalization ablation. Superseded by D007, not run.
+D006  One self-contained notebook, edited in VS Code, trained on Colab.
+D007  Main study becomes a from-scratch PyTorch CNN comparison: V1 baseline; V2 depth, V3 width, V4 batch
+      normalization, V5 dropout as single changes; V6 combined. Revised plan approved by the lecturer.
+D008  Research question of the revised plan adopted.
+D009  Majority, Canny and HOG + SVM results stay out of the V1 to V6 tables. Kept in archive/ only.
+D010  Nine-row weather coverage table before training. Whole dates are moved on coverage grounds only.
+D011  Input: RGB crop, outside of the polygon masked, 64 x 64. No augmentation in the main comparison.
+D012  Training: cross-entropy, Adam 0.001, batch 64, at most 20 epochs, patience 5, seeds 42, 43, 44.
+D013  V6 is trained only if at least two of V2 to V5 beat V1's mean validation macro F1. Selection: within 0.01 of
+      the best mean validation macro F1, then lowest median ten-space time, then fewer parameters. Freeze before test.
+D014  Timing on validation frames, all ten crops together, loading and drawing excluded.
+D015  Demonstration function predict_parking(image, spaces, trained_model); it never reads labels.
+D016  Contents of the submission ZIP as in the plan.
+D017  The first outputs were produced on a student's computer. A fresh Colab runtime then reproduced the data stage.
+D018  Claude Code must be declared next to ChatGPT. Done in the report.
+D019  21 Dec. Validation and test dates reassigned on coverage grounds. scripts/coverage_split_search.py compared all
+      11/4/4 assignments by counts of images and labels only. Validation 8, 11, 15, 17 Dec; test 7, 12, 22, 26 Dec.
+      Cost: only six rainy training images.
+D020  21 Dec. Channel mean and SD from training crops for all variants. No class weights.
+D021  21 Dec. Common target for speed of learning: validation macro F1 0.98, fixed after the V1 pilot and before V2 to V5.
+D022  21 Dec. V5 prediction amended before any V2 to V5 run, because the pilot showed validation above training.
+      The amended text says "less" where "more" was meant. Found after the results, left unchanged and disclosed.
+D023  21 Dec. V6 trained because the rule was met: channels 64, 128, 128, batch normalization, dropout 0.3.
+D024  21 Dec. Selection applied as written: V5, seed 43. The 0.24 ms margin to V1 is measurement noise. Frozen before test.
+
+OFFICIAL TEST
+D025  21 Dec. Final test evaluation of the frozen model, run once: macro F1 0.9822. A first attempt failed while loading the
+      checkpoint, before any test crop was loaded. Nothing was changed after seeing the result.
+
+AFTER THE OFFICIAL TEST (test known: yes; nothing below selects or tunes a model)
+D026  Validation breakdown by weather, space and error direction. Descriptive.
+D027  The Colab server of the original run was reset. Only the selected checkpoint had been saved; the other 17 are lost.
+      All 18 models were trained again on 30 and 31 December ("archived run", commit 9a1480f).
+      One validation label is wrong (space 20, 11 Dec, 15:31:07). It is reported and not changed.
+D028  Single-model diagnostics of V5: activation maps, shifted outlines, artificial brightness and shadow.
+D029  Architecture tables use the archived run, because its checkpoints exist. The original run keeps the frozen
+      selection and the official result. One of 18 validation scores differs (V4, seed 44: 0.9975 and 0.9992).
+D030  All 18 archived models evaluated on the test dates, as the plan asks. Exploratory, no reselection.
+D031  Robustness hypotheses R1 to R5 for all models committed before running (e44596f). R1, R2, R3, R5 contradicted, R4 holds.
+D032  Colour cast experiment R6 designed after seeing the errors, hypothesis committed before running (65958bd). It holds.
+D033  Final notebook executed on a Mac in archived mode with models trained on Colab. Not a new training.
+D034  The presentation is an offline HTML dashboard. It replays stored predictions.
+D035  Final audit, 31 Dec: retrain mode separated from archived mode (own folder, differences recorded instead of
+      treated as errors), artifact download fixed to one commit, wording of explanations made more careful.
+      No number, model or selection was changed.

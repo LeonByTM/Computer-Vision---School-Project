@@ -20,7 +20,10 @@ COPIES = {"README": "README.md", "artifacts/original_run/config.json": "config.j
           "artifacts/data/spaces.json": "spaces.json", "artifacts/data/split_manifest.csv": "split_manifest.csv",
           "artifacts/data/exclusions.csv": "exclusions.csv", "artifacts/data/weather_coverage.csv": "weather_coverage.csv",
           "results/metrics_by_group.csv": "results.csv", "results/predictions.csv": "predictions.csv",
-          "requirements.txt": "requirements.txt", "parking_occupancy.ipynb": "parking_occupancy.ipynb"}
+          "requirements.txt": "requirements.txt", "decision_log.txt": "decision_log.txt",
+          "artifacts/original_run/frozen_selection.json": "frozen_selection.json",
+          "outputs/dashboard/Parking_Dashboard.html": "dashboard/Parking_Dashboard.html",
+          "report/Parking_Dashboard_Backup.pdf": "dashboard/Parking_Dashboard_Backup.pdf", "parking_occupancy.ipynb": "parking_occupancy.ipynb"}
 FORBIDDEN = (b"@gmail", b"/Users/", b"ghp_", b"sk-ant", b"Bearer ")
 
 
@@ -34,7 +37,7 @@ def main():
     for name, path in files.items():
         if name == "scripts/build_submission.py":        # contains the word list itself
             continue
-        if path.suffix in ("", ".csv", ".json", ".ipynb", ".py", ".txt"):
+        if path.suffix in ("", ".csv", ".json", ".ipynb", ".py", ".txt", ".html"):
             content = path.read_bytes()
             assert not any(word in content for word in FORBIDDEN), f"Private text in {name}"
     TARGET.parent.mkdir(exist_ok=True)
@@ -56,6 +59,10 @@ def main():
         with (root / "predictions.csv").open(encoding="utf-8", newline="") as stream:
             rows = sum(1 for _ in csv.reader(stream)) - 1
         assert rows == 18 * (1200 + 1198), rows
+        for name in ("decision_log.txt", "frozen_selection.json", "dashboard/Parking_Dashboard.html", "report.pdf"):
+            assert (root / name).stat().st_size > 500, name
+        same = json.loads((root / "frozen_selection.json").read_text(encoding="utf-8"))
+        assert (same["selected_variant"], same["seed"]) == ("V5", 43)
         subprocess.run([sys.executable, "scripts/quick_check.py"], cwd=root, check=True)
     print("Clean-folder test passed. SHA-256", hashlib.sha256(TARGET.read_bytes()).hexdigest())
 
