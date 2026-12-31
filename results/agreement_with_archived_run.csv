@@ -1,0 +1,15 @@
+check,same_as_archived,detail
+"pilot loss, epoch 1, within 0.01",True,difference 0.000003
+"pilot loss, epoch 2, within 0.01",True,difference 0.000002
+test predictions of V5 seed 43,True,"0 of 1,198 predictions differ"
+"V5 seed 43, brightness 0.8",True,"false occupied 1 and 1.0, false free 42 and 42.0"
+"V5 seed 43, brightness 0.6",True,"false occupied 45 and 45.0, false free 243 and 243.0"
+"V5 seed 43, brightness 0.4",True,"false occupied 33 and 33.0, false free 449 and 449.0"
+"V5 seed 43, brightness 0.3",True,"false occupied 0 and 0.0, false free 580 and 580.0"
+"V5 seed 43, brightness 1.3",True,"false occupied 11 and 11.0, false free 4 and 4.0"
+"V5 seed 43, brightness 1.6",True,"false occupied 23 and 23.0, false free 8 and 8.0"
+"V5 seed 43, patchy shadow 0.8",True,"false occupied 3 and 3.0, false free 1 and 1.0"
+"V5 seed 43, patchy shadow 0.6",True,"false occupied 372 and 372.0, false free 0 and 0.0"
+"V5 seed 43, patchy shadow 0.4",True,"false occupied 557 and 557.0, false free 0 and 0.0"
+"V5 seed 43, patchy shadow 0.3",True,"false occupied 548 and 548.0, false free 0 and 0.0"
+questionable label is wrong in all 18 models,True,18 of 18 models disagree with the label
