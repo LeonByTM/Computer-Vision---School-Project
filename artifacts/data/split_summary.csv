@@ -1,0 +1,10 @@
+split,weather,eligible_frames,sampled_frames,complete_frames,free,occupied,excluded_spaces
+train,Cloudy,207,58,54,335,241,4
+train,Rainy,28,6,6,34,26,0
+train,Sunny,1168,266,255,1136,1513,11
+validation,Cloudy,113,35,35,251,99,0
+validation,Rainy,48,16,16,71,89,0
+validation,Sunny,266,69,69,272,418,0
+test,Cloudy,156,37,36,299,70,1
+test,Rainy,57,15,15,107,43,0
+test,Sunny,223,68,67,271,408,1

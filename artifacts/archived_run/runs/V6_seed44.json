@@ -1,0 +1,80 @@
+{
+ "variant": "V6",
+ "seed": 44,
+ "parameters": 224130,
+ "best_epoch": 4,
+ "epochs_run": 9,
+ "stopped_early": true,
+ "best_validation_macro_f1": 0.9991665966376342,
+ "train_macro_f1_at_best": 0.9954013276094211,
+ "first_epoch_at_target": 1,
+ "rainy_validation_macro_f1": 0.9936786377464344,
+ "rainy_crops": 160,
+ "median_epoch_seconds": 90.48459885500051,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.16202098203871168,
+   "train_macro_f1": 0.9803249232612113,
+   "validation_macro_f1": 0.9949991109530583,
+   "train_seconds": 91.04050952599937
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.054641097417750494,
+   "train_macro_f1": 0.9636680598177934,
+   "validation_macro_f1": 0.9423699722498888,
+   "train_seconds": 90.39728586699493
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.04087684216619933,
+   "train_macro_f1": 0.9950944962786863,
+   "validation_macro_f1": 0.9983332175845545,
+   "train_seconds": 89.29398406900145
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.026802930850790788,
+   "train_macro_f1": 0.9954013276094211,
+   "validation_macro_f1": 0.9991665966376342,
+   "train_seconds": 88.42271189199528
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.0295200511747957,
+   "train_macro_f1": 0.993864890890306,
+   "validation_macro_f1": 0.9983331666499984,
+   "train_seconds": 90.70125695399474
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.019744966377587804,
+   "train_macro_f1": 0.99570986244694,
+   "validation_macro_f1": 0.9983332175845545,
+   "train_seconds": 89.77206436000415
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.022594819935194615,
+   "train_macro_f1": 0.9954036525827368,
+   "validation_macro_f1": 0.9991665966376342,
+   "train_seconds": 90.48459885500051
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.020313694429423667,
+   "train_macro_f1": 0.994477807754118,
+   "validation_macro_f1": 0.9983331666499984,
+   "train_seconds": 90.76200246799999
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.015133254887689263,
+   "train_macro_f1": 0.9972419167824769,
+   "validation_macro_f1": 0.9991665966376342,
+   "train_seconds": 90.70995537999988
+  }
+ ],
+ "device": "cpu"
+}

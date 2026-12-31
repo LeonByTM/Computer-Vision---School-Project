@@ -1,0 +1,223 @@
+{
+ "dataset": {
+  "name": "PKLot",
+  "camera": "UFPR04",
+  "archive_sha256": "e89bbc1dc735298c478688d50c7a682fb3b0076a87b6634923132709f2d2fa9b",
+  "spaces": [
+   "1",
+   "2",
+   "4",
+   "6",
+   "8",
+   "13",
+   "16",
+   "20",
+   "23",
+   "27"
+  ],
+  "labels": {
+   "free": 0,
+   "occupied": 1
+  },
+  "image_size": [
+   1280,
+   720
+  ],
+  "split_manifest_sha256": "e6d7adbed02576ae95a7ea68d312853eeb71c2e54bfb1cb23e97797ddf25f1f1",
+  "dates": {
+   "train": [
+    "2012-12-13",
+    "2012-12-14",
+    "2012-12-16",
+    "2012-12-18",
+    "2012-12-19",
+    "2012-12-20",
+    "2012-12-21",
+    "2012-12-23",
+    "2012-12-24",
+    "2012-12-25",
+    "2012-12-27"
+   ],
+   "validation": [
+    "2012-12-08",
+    "2012-12-11",
+    "2012-12-15",
+    "2012-12-17"
+   ],
+   "test": [
+    "2012-12-07",
+    "2012-12-12",
+    "2012-12-22",
+    "2012-12-26"
+   ]
+  }
+ },
+ "crop": {
+  "size": [
+   64,
+   64
+  ],
+  "mode": "RGB",
+  "mask": "outside the fixed polygon set to zero",
+  "interpolation": "bilinear",
+  "scale": "uint8 rounding, then [0, 1], then per-channel standardization",
+  "geometry_file": "spaces.json"
+ },
+ "standardization": {
+  "fitted_on": "training crops only",
+  "mean": [
+   0.3196934461593628,
+   0.3197973668575287,
+   0.30912360548973083
+  ],
+  "std": [
+   0.34320583939552307,
+   0.34113484621047974,
+   0.3306492865085602
+  ]
+ },
+ "variants": {
+  "V1": {
+   "spec": {
+    "channels": [
+     32,
+     64
+    ],
+    "batch_norm": false,
+    "dropout": 0.0
+   },
+   "parameters": 19522
+  },
+  "V2": {
+   "spec": {
+    "channels": [
+     32,
+     64,
+     128
+    ],
+    "batch_norm": false,
+    "dropout": 0.0
+   },
+   "parameters": 93506
+  },
+  "V3": {
+   "spec": {
+    "channels": [
+     64,
+     128
+    ],
+    "batch_norm": false,
+    "dropout": 0.0
+   },
+   "parameters": 75906
+  },
+  "V4": {
+   "spec": {
+    "channels": [
+     32,
+     64
+    ],
+    "batch_norm": true,
+    "dropout": 0.0
+   },
+   "parameters": 19714
+  },
+  "V5": {
+   "spec": {
+    "channels": [
+     32,
+     64
+    ],
+    "batch_norm": false,
+    "dropout": 0.3
+   },
+   "parameters": 19522
+  },
+  "V6": {
+   "spec": {
+    "channels": [
+     64,
+     128,
+     128
+    ],
+    "batch_norm": true,
+    "dropout": 0.3
+   },
+   "parameters": 224130
+  }
+ },
+ "training": {
+  "loss": "cross-entropy",
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "batch_size": 64,
+  "max_epochs": 20,
+  "early_stopping": {
+   "metric": "validation macro F1",
+   "patience": 5,
+   "best_epoch_kept": "earliest of tied epochs"
+  },
+  "seeds": [
+   42,
+   43,
+   44
+  ],
+  "augmentation": "none",
+  "class_weights": "none",
+  "validation_target_macro_f1": 0.98
+ },
+ "selection": {
+  "rule": "keep variants within 0.01 of the best mean validation macro F1, lowest median ten-space time, ties go to fewer parameters",
+  "selected_variant": "V5",
+  "checkpoint": "checkpoints/V5_seed43.pt",
+  "seed": 43,
+  "validation_means": {
+   "V1": 0.9966662302596211,
+   "V2": 0.9991665966376342,
+   "V3": 0.9977776234460727,
+   "V4": 0.9991665966376342,
+   "V5": 0.9980554164637659,
+   "V6": 0.9991665966376342
+  },
+  "timing_ms": {
+   "V1": {
+    "median_ms": 29.902109999966342,
+    "p95_ms": 46.83920199749991,
+    "parameters": 19522
+   },
+   "V2": {
+    "median_ms": 38.73551500146277,
+    "p95_ms": 61.601544002769515,
+    "parameters": 93506
+   },
+   "V3": {
+    "median_ms": 64.47388800006593,
+    "p95_ms": 103.30945799796609,
+    "parameters": 75906
+   },
+   "V4": {
+    "median_ms": 31.064872004208155,
+    "p95_ms": 48.131134994036984,
+    "parameters": 19714
+   },
+   "V5": {
+    "median_ms": 29.778657997667324,
+    "p95_ms": 46.4151190026314,
+    "parameters": 19522
+   },
+   "V6": {
+    "median_ms": 81.80197999899974,
+    "p95_ms": 130.07125099829864,
+    "parameters": 224130
+   }
+  },
+  "frozen_before_test": true
+ },
+ "runtime": {
+  "python": "3.13.18",
+  "torch": "2.14.1+cpu",
+  "numpy": "2.4.6",
+  "device": "cpu",
+  "torch_threads": 1
+ }
+}

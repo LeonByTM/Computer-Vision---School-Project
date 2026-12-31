@@ -1,0 +1,10 @@
+split,weather,distinct_dates,frames,free_crops,occupied_crops,note
+train,Sunny,9,266,1136,1513,
+train,Cloudy,3,58,335,241,
+train,Rainy,3,6,34,26,fewer than 30 crops in one class
+validation,Sunny,3,69,272,418,
+validation,Cloudy,2,35,251,99,
+validation,Rainy,3,16,71,89,
+test,Sunny,3,68,271,408,
+test,Cloudy,2,37,299,70,
+test,Rainy,2,15,107,43,

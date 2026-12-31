@@ -1,0 +1,150 @@
+{
+ "variant": "V4",
+ "seed": 42,
+ "parameters": 19714,
+ "best_epoch": 14,
+ "epochs_run": 19,
+ "stopped_early": true,
+ "best_validation_macro_f1": 0.9991665966376342,
+ "train_macro_f1_at_best": 0.9935676288509259,
+ "first_epoch_at_target": 2,
+ "rainy_validation_macro_f1": 0.9936786377464344,
+ "rainy_crops": 160,
+ "median_epoch_seconds": 28.165761083999314,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.3919003470031094,
+   "train_macro_f1": 0.9136394532422782,
+   "validation_macro_f1": 0.9006396672270889,
+   "train_seconds": 28.096978505998777
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.22031085013980373,
+   "train_macro_f1": 0.9716815651880587,
+   "validation_macro_f1": 0.9899972214504029,
+   "train_seconds": 28.511831396999696
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.15731902621924604,
+   "train_macro_f1": 0.9748063973063973,
+   "validation_macro_f1": 0.9849989582609904,
+   "train_seconds": 28.112638454000262
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.10906874824944697,
+   "train_macro_f1": 0.9750593440172092,
+   "validation_macro_f1": 0.9924981193201907,
+   "train_seconds": 28.165761083999314
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.08367308065453984,
+   "train_macro_f1": 0.9685442189030216,
+   "validation_macro_f1": 0.9899966377588023,
+   "train_seconds": 28.172811296999498
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.06903596360071972,
+   "train_macro_f1": 0.8894800163335992,
+   "validation_macro_f1": 0.938859904730331,
+   "train_seconds": 28.017936842999916
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.06804407491055253,
+   "train_macro_f1": 0.985562304274753,
+   "validation_macro_f1": 0.9958326821899255,
+   "train_seconds": 28.31182747099956
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.0497317500219679,
+   "train_macro_f1": 0.9871333897349126,
+   "validation_macro_f1": 0.9958328442713069,
+   "train_seconds": 28.75789367300058
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.052603016739294406,
+   "train_macro_f1": 0.8333578454118895,
+   "validation_macro_f1": 0.8788114196931442,
+   "train_seconds": 28.486067453000942
+  },
+  {
+   "epoch": 10,
+   "train_loss": 0.04471836213470413,
+   "train_macro_f1": 0.9515356395817469,
+   "validation_macro_f1": 0.9658133673902605,
+   "train_seconds": 28.08805989299981
+  },
+  {
+   "epoch": 11,
+   "train_loss": 0.03688432590531319,
+   "train_macro_f1": 0.9818564778734966,
+   "validation_macro_f1": 0.9966662129012004,
+   "train_seconds": 28.116928737999842
+  },
+  {
+   "epoch": 12,
+   "train_loss": 0.03831870844828665,
+   "train_macro_f1": 0.9874315857310307,
+   "validation_macro_f1": 0.9949998749968749,
+   "train_seconds": 28.039232302000528
+  },
+  {
+   "epoch": 13,
+   "train_loss": 0.032988653406841026,
+   "train_macro_f1": 0.9895747226086548,
+   "validation_macro_f1": 0.9983332175845545,
+   "train_seconds": 28.39353956800005
+  },
+  {
+   "epoch": 14,
+   "train_loss": 0.0339128486154377,
+   "train_macro_f1": 0.9935676288509259,
+   "validation_macro_f1": 0.9991665966376342,
+   "train_seconds": 28.097788705999847
+  },
+  {
+   "epoch": 15,
+   "train_loss": 0.03424502646797188,
+   "train_macro_f1": 0.9660818368729247,
+   "validation_macro_f1": 0.9883286647992531,
+   "train_seconds": 28.268811829999322
+  },
+  {
+   "epoch": 16,
+   "train_loss": 0.028776495889555012,
+   "train_macro_f1": 0.9926432549733613,
+   "validation_macro_f1": 0.9983331666499984,
+   "train_seconds": 28.301887104000343
+  },
+  {
+   "epoch": 17,
+   "train_loss": 0.02514772968397928,
+   "train_macro_f1": 0.9914171308022548,
+   "validation_macro_f1": 0.9991665966376342,
+   "train_seconds": 28.103012539999327
+  },
+  {
+   "epoch": 18,
+   "train_loss": 0.03716470142897315,
+   "train_macro_f1": 0.9741373105052344,
+   "validation_macro_f1": 0.9908305251816703,
+   "train_seconds": 28.886466766998637
+  },
+  {
+   "epoch": 19,
+   "train_loss": 0.030778143243067522,
+   "train_macro_f1": 0.9626338217943005,
+   "validation_macro_f1": 0.9858261578257326,
+   "train_seconds": 28.139446691999183
+  }
+ ],
+ "device": "cpu"
+}

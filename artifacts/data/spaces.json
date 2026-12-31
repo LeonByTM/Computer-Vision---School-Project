@@ -1,0 +1,284 @@
+{
+  "version": 1,
+  "camera_id": "UFPR04",
+  "image_size": [
+    1280,
+    720
+  ],
+  "reference_frame_id": "PKLot/PKLot/UFPR04/Sunny/2012-12-18/2012-12-18_12_25_08.jpg",
+  "reference_weather": "Sunny",
+  "alignment_rule": "All ten source contours match the reference vertex coordinates.",
+  "crop": {
+    "size": [
+      64,
+      64
+    ],
+    "interpolation": "Pillow bilinear",
+    "mode": "L",
+    "bounds": "axis-aligned clipped pixel bounds, right and bottom exclusive",
+    "padding": 0
+  },
+  "selection_rationale": "Visible spaces across both sides and several distances, including partial tree shade near foreground space 2.",
+  "spaces": {
+    "1": {
+      "polygon": [
+        [
+          720,
+          549
+        ],
+        [
+          805,
+          665
+        ],
+        [
+          715,
+          698
+        ],
+        [
+          644,
+          582
+        ]
+      ],
+      "rectangle": [
+        644,
+        549,
+        806,
+        699
+      ]
+    },
+    "2": {
+      "polygon": [
+        [
+          769,
+          451
+        ],
+        [
+          849,
+          534
+        ],
+        [
+          789,
+          586
+        ],
+        [
+          701,
+          489
+        ]
+      ],
+      "rectangle": [
+        701,
+        451,
+        850,
+        587
+      ]
+    },
+    "4": {
+      "polygon": [
+        [
+          829,
+          323
+        ],
+        [
+          900,
+          383
+        ],
+        [
+          862,
+          430
+        ],
+        [
+          771,
+          356
+        ]
+      ],
+      "rectangle": [
+        771,
+        323,
+        901,
+        431
+      ]
+    },
+    "6": {
+      "polygon": [
+        [
+          863,
+          231
+        ],
+        [
+          938,
+          271
+        ],
+        [
+          909,
+          309
+        ],
+        [
+          832,
+          262
+        ]
+      ],
+      "rectangle": [
+        832,
+        231,
+        939,
+        310
+      ]
+    },
+    "8": {
+      "polygon": [
+        [
+          904,
+          166
+        ],
+        [
+          978,
+          200
+        ],
+        [
+          951,
+          226
+        ],
+        [
+          874,
+          189
+        ]
+      ],
+      "rectangle": [
+        874,
+        166,
+        979,
+        227
+      ]
+    },
+    "13": {
+      "polygon": [
+        [
+          834,
+          198
+        ],
+        [
+          853,
+          233
+        ],
+        [
+          751,
+          254
+        ],
+        [
+          736,
+          214
+        ]
+      ],
+      "rectangle": [
+        736,
+        198,
+        854,
+        255
+      ]
+    },
+    "16": {
+      "polygon": [
+        [
+          403,
+          250
+        ],
+        [
+          438,
+          300
+        ],
+        [
+          386,
+          327
+        ],
+        [
+          361,
+          267
+        ]
+      ],
+      "rectangle": [
+        361,
+        250,
+        439,
+        328
+      ]
+    },
+    "20": {
+      "polygon": [
+        [
+          570,
+          120
+        ],
+        [
+          606,
+          153
+        ],
+        [
+          566,
+          176
+        ],
+        [
+          530,
+          145
+        ]
+      ],
+      "rectangle": [
+        530,
+        120,
+        607,
+        177
+      ]
+    },
+    "23": {
+      "polygon": [
+        [
+          306,
+          241
+        ],
+        [
+          334,
+          297
+        ],
+        [
+          278,
+          314
+        ],
+        [
+          252,
+          254
+        ]
+      ],
+      "rectangle": [
+        252,
+        241,
+        335,
+        315
+      ]
+    },
+    "27": {
+      "polygon": [
+        [
+          482,
+          118
+        ],
+        [
+          522,
+          156
+        ],
+        [
+          479,
+          175
+        ],
+        [
+          450,
+          133
+        ]
+      ],
+      "rectangle": [
+        450,
+        118,
+        523,
+        176
+      ]
+    }
+  }
+}

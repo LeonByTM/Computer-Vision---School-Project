@@ -1,0 +1,150 @@
+{
+ "variant": "V3",
+ "seed": 42,
+ "parameters": 75906,
+ "best_epoch": 14,
+ "epochs_run": 19,
+ "stopped_early": true,
+ "best_validation_macro_f1": 0.9983332175845545,
+ "train_macro_f1_at_best": 0.9821716240150554,
+ "first_epoch_at_target": 3,
+ "rainy_validation_macro_f1": 0.9873737373737375,
+ "rainy_crops": 160,
+ "median_epoch_seconds": 63.14594240099996,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.5617067406983136,
+   "train_macro_f1": 0.8828358994881733,
+   "validation_macro_f1": 0.8606195198050343,
+   "train_seconds": 63.13651795199985
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.33826352155553335,
+   "train_macro_f1": 0.9339198186901976,
+   "validation_macro_f1": 0.9491409192570406,
+   "train_seconds": 63.14594240099996
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.22224278875500464,
+   "train_macro_f1": 0.9649706063268235,
+   "validation_macro_f1": 0.9833316664999834,
+   "train_seconds": 62.75877632399988
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.1872537379622278,
+   "train_macro_f1": 0.963791089635712,
+   "validation_macro_f1": 0.9849993333037024,
+   "train_seconds": 62.24877741899945
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.1423938335076859,
+   "train_macro_f1": 0.9462297589676589,
+   "validation_macro_f1": 0.9624780861600422,
+   "train_seconds": 62.37716696200005
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.12157697588250699,
+   "train_macro_f1": 0.9754091365724902,
+   "validation_macro_f1": 0.9899986387036013,
+   "train_seconds": 62.721097659001316
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.10965593665883602,
+   "train_macro_f1": 0.9490063348540787,
+   "validation_macro_f1": 0.9624716191619913,
+   "train_seconds": 62.97123200999886
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.10135721080742288,
+   "train_macro_f1": 0.9775781021727188,
+   "validation_macro_f1": 0.9933330370238678,
+   "train_seconds": 63.325112698999874
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.08565974808376016,
+   "train_macro_f1": 0.9803458472749682,
+   "validation_macro_f1": 0.9949998749968749,
+   "train_seconds": 63.24181241199949
+  },
+  {
+   "epoch": 10,
+   "train_loss": 0.07550211617754293,
+   "train_macro_f1": 0.9806584491750063,
+   "validation_macro_f1": 0.9966665185119339,
+   "train_seconds": 63.392988326000705
+  },
+  {
+   "epoch": 11,
+   "train_loss": 0.07088208161861476,
+   "train_macro_f1": 0.9812660586156357,
+   "validation_macro_f1": 0.9974998593670894,
+   "train_seconds": 63.34141610500046
+  },
+  {
+   "epoch": 12,
+   "train_loss": 0.07397825449444297,
+   "train_macro_f1": 0.947674068444032,
+   "validation_macro_f1": 0.9816536203522505,
+   "train_seconds": 63.09386017500037
+  },
+  {
+   "epoch": 13,
+   "train_loss": 0.05904752832342682,
+   "train_macro_f1": 0.9831275440007597,
+   "validation_macro_f1": 0.9941665653917603,
+   "train_seconds": 63.29431003300124
+  },
+  {
+   "epoch": 14,
+   "train_loss": 0.05239189725703754,
+   "train_macro_f1": 0.9821716240150554,
+   "validation_macro_f1": 0.9983332175845545,
+   "train_seconds": 63.15390752500025
+  },
+  {
+   "epoch": 15,
+   "train_loss": 0.051971029016207704,
+   "train_macro_f1": 0.9673065162341965,
+   "validation_macro_f1": 0.9699879951980792,
+   "train_seconds": 63.35112528799982
+  },
+  {
+   "epoch": 16,
+   "train_loss": 0.05274012146044177,
+   "train_macro_f1": 0.9886469790054344,
+   "validation_macro_f1": 0.9974998593670894,
+   "train_seconds": 63.31785968700024
+  },
+  {
+   "epoch": 17,
+   "train_loss": 0.04653822678811791,
+   "train_macro_f1": 0.986184606553576,
+   "validation_macro_f1": 0.9974998593670894,
+   "train_seconds": 63.126068982001016
+  },
+  {
+   "epoch": 18,
+   "train_loss": 0.049314070648345046,
+   "train_macro_f1": 0.9867941068929891,
+   "validation_macro_f1": 0.9983332175845545,
+   "train_seconds": 63.24192373299957
+  },
+  {
+   "epoch": 19,
+   "train_loss": 0.04559726830759005,
+   "train_macro_f1": 0.9889626166270443,
+   "validation_macro_f1": 0.9949998749968749,
+   "train_seconds": 62.903285722000874
+  }
+ ],
+ "device": "cpu"
+}

@@ -1,0 +1,11 @@
+# Python 3.13.18 on Linux-6.6.159+-x86_64-with-glibc2.39, recorded from the runtime of the final run
+torch==2.14.1+cpu
+numpy==2.4.6
+Pillow==13.0.0
+opencv-python==5.1.0.95
+scipy==1.16.3
+scikit-image==0.25.2
+scikit-learn==1.6.1
+joblib==1.6.0
+matplotlib==3.10.0
+threadpoolctl==3.8.0
